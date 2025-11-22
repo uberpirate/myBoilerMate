@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Boiler App</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <div id="home" class="container">
+    <h1>My Boiler App</h1>
+    <div class="button-grid">
+      <button class="big-btn" id="boilers-btn">Boilers</button>
+      <button class="big-btn" id="customers-btn">Customers</button>
+    </div>
+  </div>
+
+  <!-- BOILERS SECTION -->
+  <div id="boilers-section" class="hidden">
+    <button class="back-btn">Back</button>
+    <h2>Boiler Manufacturers</h2>
+    <div class="button-grid" id="manufacturers-grid"></div>
+
+    <!-- Models screen -->
+    <div id="models-screen" class="hidden">
+      <button class="back-btn">Back</button>
+      <h2 id="manufacturer-title"></h2>
+      <div id="models-list"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMERS SECTION -->
+  <div id="customers-section" class="hidden">
+    <button class="back-btn">Back</button>
+    <h2>Customers</h2>
+    <div id="customers-list"></div>
+    <button id="add-customer-btn">+ Add New Customer</button>
+  </div>
+
+  <!-- DETAIL POPUP (used for boilers & customers) -->
+  <div id="popup" class="hidden">
+    <div class="popup-content">
+      <button id="close-popup">X</button>
+      <h2 id="popup-title"></h2>
+      <div id="popup-info"></div>
+    </div>
+  </div>
+
+  <!-- EDIT CUSTOMER OVERLAY -->
+  <div id="edit-overlay" class="hidden">
+    <div class="popup-content">
+      <button id="close-edit">X</button>
+      <h2 id="edit-title">Add New Customer</h2>
+      <form id="edit-form">
+        <input type="text" id="edit-name" placeholder="Full Name" required><br><br>
+        <input type="tel" id="edit-phone" placeholder="Phone"><br><br>
+        <input type="text" id="edit-address" placeholder="Address"><br><br>
+        <input type="text" id="edit-boiler" placeholder="Boiler Model"><br><br>
+        <input type="date" id="edit-service-due"><br><br>
+        <textarea id="edit-notes" rows="4" placeholder="Notes"></textarea><br><br>
+        <button type="submit">Save Customer</button>
+        <button type="button" id="delete-customer" style="background:#c33;margin-top:10px;">Delete Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>

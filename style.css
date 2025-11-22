@@ -1,0 +1,42 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#121212; color:#eee; padding:20px; min-height:100vh; }
+h1 { text-align:center; margin-bottom:40px; font-size:2.5em; }
+h2 { margin:20px 0; text-align:center; }
+
+.button-grid { display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); }
+.big-btn {
+  padding:30px 20px; font-size:1.4em; background:#333; color:white; border:none; border-radius:12px; cursor:pointer;
+}
+.big-btn:active { transform:scale(0.95); }
+
+.back-btn {
+  background:none; border:none; color:#aaa; font-size:1.8em; cursor:pointer; margin-bottom:10px;
+}
+
+.model-btn {
+  background:#222; padding:20px; border-radius:10px; text-align:left; width:100%; border:none; color:#eee; font-size:1.1em;
+}
+
+.hidden { display:none !important; }
+
+#popup, #edit-overlay {
+  position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95);
+  display:flex; align-items:center; justify-content:center; z-index:999;
+}
+.popup-content {
+  background:#1e1e1e; padding:25px; border-radius:15px; max-width:90%; max-height:95%; overflow-y:auto; position:relative;
+}
+#close-popup, #close-edit {
+  position:absolute; top:10px; right:15px; background:none; border:none; font-size:2em; color:#aaa; cursor:pointer;
+}
+#popup-title { margin-bottom:20px; text-align:center; font-size:1.8em; }
+
+#edit-form input, #edit-form textarea {
+  width:100%; padding:12px; margin:5px 0; border-radius:8px; border:none; font-size:1.1em; background:#333; color:white;
+}
+#edit-form button[type="submit"] {
+  width:100%; padding:15px; background:#0066ff; color:white; border:none; border-radius:8px; font-size:1.2em; margin-top:15px;
+}
+#add-customer-btn {
+  margin-top:30px; padding:18px; font-size:1.4em; background:#0066ff; color:white; border:none; border-radius:12px; width:100%;
+}
